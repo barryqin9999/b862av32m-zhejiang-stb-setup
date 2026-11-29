@@ -7,6 +7,14 @@ python3 stb_setup.py --verify。这个步骤只检查设备连接和当前状态
 TV Launcher APK。未发现设备时可加 --address 和盒子的局域网 IP。检查通过后，
 去掉 --verify 即可进入勾选菜单。
 
+STB3.0 样本核对
+
+项目内的 stb3_static.py 可核对你本地持有的 stb3.0工具.exe：
+    python stb3_static.py "stb3.0工具.exe"
+该程序只读文件并显示已验证样本的静态分析结论，不会运行原 EXE，也不会连接盒子。
+公开项目未包含原 EXE、开调试报文或拆出的可执行业务代码。详见
+stb3.0-静态拆解说明.txt。机顶盒维护脚本仍从已开启的 ADB 连接开始。
+
 适用设备
 
 B862AV3.2-M，Android 9。脚本以盒子已开启 ADB 为前提，直接连接设备。只有盒子

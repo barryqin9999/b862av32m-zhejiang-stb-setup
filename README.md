@@ -8,6 +8,12 @@
 
 如果盒子已经开启 ADB，建议下载项目后先运行 `python stb_setup.py --verify`。macOS 或 Linux 可用 `python3 stb_setup.py --verify`。这个步骤只验证连接、型号、桌面和 DNS 状态，无需下载 TV Launcher APK。盒子没有被发现时，可加 `--address` 和盒子的局域网 IP。确认能连上后，去掉 `--verify` 进入勾选菜单。
 
+## STB3.0 静态分析
+
+项目包含 `stb3_static.py` 和 [静态拆解说明](stb3.0-静态拆解说明.txt)。如你自己持有原始 `stb3.0工具.exe`，可在本地运行 `python stb3_static.py "stb3.0工具.exe"` 核对 SHA-256，并查看该样本已验证的流程。这个步骤只读取本地文件，不连接盒子。
+
+公开代码没有包含 STB3.0 的 EXE、拆出的可执行业务代码或其开调试报文。现有拆解只证明客户端发送数据，尚无盒端响应证据，因此 `stb_setup.py` 仍从已经开启的 ADB 连接开始。
+
 ## 使用条件
 
 - 适用设备为 **中兴 B862AV3.2-M 浙江版（Android 9）**，使用场景是运营商固件锁定了 DNS 和官方桌面。B862AV3.1-M2 不在适用范围内。
