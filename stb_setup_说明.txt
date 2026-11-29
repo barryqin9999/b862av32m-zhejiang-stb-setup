@@ -1,5 +1,12 @@
 B862AV3.2-M 半交互配置
 
+推荐先直接试试
+
+盒子已开启 ADB 时，先运行 python stb_setup.py --verify。macOS / Linux 可用
+python3 stb_setup.py --verify。这个步骤只检查设备连接和当前状态，无需下载
+TV Launcher APK。未发现设备时可加 --address 和盒子的局域网 IP。检查通过后，
+去掉 --verify 即可进入勾选菜单。
+
 适用设备
 
 B862AV3.2-M，Android 9。脚本以盒子已开启 ADB 为前提，直接连接设备。只有盒子
