@@ -1,0 +1,21 @@
+# 中兴 B862AV3.2-M 浙江版机顶盒维护脚本
+
+## 使用条件
+
+- 适用设备为 **中兴 B862AV3.2-M 浙江版（Android 9）**，使用场景是运营商固件锁定了 DNS 和官方桌面。B862AV3.1-M2 不在适用范围内。
+- 在自己管理的盒子上提前开启并授权 ADB。电脑需安装 Python 3.9+ 和 [Android SDK Platform Tools](https://developer.android.com/tools/releases/platform-tools)，并让 adb 可从 PATH 找到。旧式 TCP ADB 若没有主机认证，请在隔离维护网络中使用。
+- DNS 修正和原生服务停止要求脚本识别到已核验的固件，并且当前 ADB 会话具有已授权的 root 权限。DNS 修正目前适用于有线 DHCP。
+- 如勾选安装桌面，从 [TV Launcher 1.6.2 原发布页](https://github.com/wiiguy/lightweight_androidtv_launcher/releases/tag/v1.6.2) 下载 `app-release.apk`，另存为 `tvlauncher-1.6.2.apk`，放到脚本同一目录。SHA-256 应为 `baf6bb4be96862054b07a90053eca1fa8d9c40eeed4f4d8cc65e2a34ca50eb32`。
+
+## 使用方法
+
+Windows 运行 `python stb_setup.py`。macOS 或 Linux 运行 `python3 stb_setup.py`。
+可加 `--address` 和盒子的局域网 IP 直连，也可从已连接设备或已广播的 ADB 服务中选择。
+
+输入编号切换勾选，回车预览，再确认执行。脚本先备份设备状态，再安装并核对 TV Launcher，随后处理运营商应用、网管与升级应用、DNS 及设置入口。首次安装桌面时，可用遥控器选择主页应用。语音助手默认保留。
+
+`--verify` 执行只读检查，`--restore` 从本机备份恢复。备份包含设备标识以及网络快照，请仅在本地保存。更多操作见 [使用与恢复说明](stb_setup_说明.txt)。
+
+## 当前范围
+
+卸载针对 Android 用户 0，系统分区中的预装 APK 保留。原生服务停止和 DNS 修正属于当次操作。手动网络设置目前会记录快照，重启后的自动恢复尚未实现。设置步骤通过原厂界面操作。

@@ -1,0 +1,8 @@
+/stb-setup-backups/
+__pycache__/
+*.pyc
+*.apk
+*.exe
+*.log
+/platform-tools/
+/.env
